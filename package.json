@@ -47,7 +47,7 @@
     "hastscript": "^9.0.3",
     "node-fetch": "^3.3.2",
     "open-graph-scraper": "^6.13.0",
-    "sharp": "^0.35.5",
+    "sharp": "^0.35.6",
     "unist-util-visit-parents": "^6.1.0"
   },
   "devDependencies": {
