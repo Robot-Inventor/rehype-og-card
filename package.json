@@ -41,7 +41,7 @@
   },
   "dependencies": {
     "@types/hast": "^3.0.5",
-    "arktype": "^3.0.1",
+    "arktype": "^3.0.2",
     "cheerio": "^1.2.0",
     "hast-util-is-element": "^3.0.0",
     "hastscript": "^9.0.3",
