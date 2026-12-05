@@ -101,8 +101,8 @@ interface OGCardData {
     faviconURL?: string | undefined;
     OGImageURL?: string | undefined;
     OGImageAlt?: string | undefined;
-    OGImageWidth?: number | undefined;
-    OGImageHeight?: number | undefined;
+    OGImageWidth?: number | string | undefined;
+    OGImageHeight?: number | string | undefined;
 }
 
 const parseCacheIndex = type("string.json.parse").to({
