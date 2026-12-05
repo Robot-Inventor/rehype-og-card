@@ -31,10 +31,10 @@
   },
   "scripts": {
     "test": "vitest",
-    "lint": "oxlint src test",
+    "lint": "oxlint --type-check src test",
     "format": "oxfmt --write .",
     "format:check": "oxfmt --check .",
-    "build": "tsc",
+    "build": "tsrs",
     "version": "npm run build && git add .",
     "ci:version": "changeset version && npm run version",
     "ci:publish": "npm run build && changeset publish"
@@ -62,7 +62,7 @@
     "rehype-stringify": "^10.0.1",
     "remark-parse": "^11.0.0",
     "remark-rehype": "^11.1.2",
-    "typescript": "^7.0.2",
+    "tsrs": "^7.1.0-beta.tsrs9",
     "unified": "^11.0.5",
     "vitest": "^5.1.2"
   }
