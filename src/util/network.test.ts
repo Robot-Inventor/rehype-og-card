@@ -19,48 +19,44 @@ it("should invalidate invalid URL", async () => {
     expect(isValidURL("data:text/plain,Hello%2C%20World!")).toBe(false);
 });
 
-it("resolves root-relative og:image URLs against the fetched page URL", async () => {
+it("maps the preview result and sends the crawler user agent", async () => {
     vi.resetModules();
-    const mockScraper = vi.fn().mockResolvedValue({
-        html: "<html></html>",
-        response: {
-            url: "https://example.invalid/blog/post"
-        },
-        result: {
-            favicon: undefined,
-            ogDescription: "Description",
-            ogImage: [
-                {
-                    alt: "Alt text",
-                    height: 630,
-                    url: "/assets/og-image.png",
-                    width: 1200
-                }
-            ],
-            ogTitle: "Example title"
-        }
+    const mockPreview = vi.fn().mockResolvedValue({
+        description: "Description",
+        favicon: "https://example.invalid/favicon.ico",
+        image: "https://example.invalid/assets/og-image.png",
+        imageAlt: "Alt text",
+        imageHeight: 630,
+        imageWidth: 1200,
+        mediaType: "article",
+        statusCode: 200,
+        title: "Example title"
     });
 
-    vi.doMock("open-graph-scraper", () => ({
-        __esModule: true,
-        default: mockScraper
+    vi.doMock("linkpeek/node", () => ({
+        preview: mockPreview
     }));
 
     const { getOGData } = await import("./network.js");
     const data = await getOGData("https://example.invalid/blog/post", "CustomAgent/1.0");
 
-    expect(data?.OGImageURL).toBe("https://example.invalid/assets/og-image.png");
-    expect(data?.OGImageAlt).toBe("Alt text");
-    expect(mockScraper).toHaveBeenCalledWith({
-        fetchOptions: {
-            headers: {
-                "user-agent": "CustomAgent/1.0"
-            }
-        },
+    expect(data).toStrictEqual({
+        OGImageAlt: "Alt text",
+        OGImageHeight: 630,
+        OGImageURL: "https://example.invalid/assets/og-image.png",
+        OGImageWidth: 1200,
+        description: "Description",
+        displayURL: "https://example.invalid/blog/post",
+        faviconURL: "https://example.invalid/favicon.ico",
+        title: "Example title",
         url: "https://example.invalid/blog/post"
     });
+    expect(mockPreview).toHaveBeenCalledWith(
+        "https://example.invalid/blog/post",
+        expect.objectContaining({ userAgent: "CustomAgent/1.0" })
+    );
 
-    vi.doUnmock("open-graph-scraper");
+    vi.doUnmock("linkpeek/node");
     vi.resetModules();
     vi.clearAllMocks();
 });
