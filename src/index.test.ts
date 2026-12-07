@@ -67,6 +67,30 @@ it("resolves relative card resources against the page base href", async () => {
     expect(html).toContain('src="http://localhost:3456/final/assets/favicon.ico"');
 });
 
+it("falls back to <title> when og:title is blank", async () => {
+    const processor = processorFactory({ serverCache: false });
+
+    const result = await processor.process("http://127.0.0.1:3456/blank-og-title-page");
+
+    expect(result.toString()).toContain('<div class="og-card-title">Fallback Title</div>');
+});
+
+it("decodes pages whose charset is only given in the Content-Type header", async () => {
+    const processor = processorFactory({ serverCache: false });
+
+    const result = await processor.process("http://127.0.0.1:3456/shift-jis-page");
+
+    expect(result.toString()).toContain('<div class="og-card-title">価格.com</div>');
+});
+
+it("creates the card for a very large page without parsing the whole body", { timeout: 3000 }, async () => {
+    const processor = processorFactory({ serverCache: false });
+
+    const result = await processor.process("http://127.0.0.1:3456/large-page");
+
+    expect(result.toString()).toContain('<div class="og-card-title">Test Page Title</div>');
+});
+
 it("`removeParentPTag` option should keep parent <p> when disabled", async () => {
     const processor = processorFactory({ removeParentPTag: false, serverCache: false });
 

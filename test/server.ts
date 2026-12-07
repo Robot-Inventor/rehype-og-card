@@ -154,6 +154,42 @@ const sendRedirectFixture = (pathname: string, res: ServerResponse): boolean => 
     }
 };
 
+/** "価格.com" encoded as Shift_JIS. The charset is only given in the Content-Type header. */
+const SHIFT_JIS_TITLE = Buffer.from("89bf8a692e636f6d", "hex");
+
+/** Paragraphs in the body of the large page fixture, about 8 MB like a single-page specification. */
+const LARGE_PAGE_PARAGRAPHS = 120_000;
+const LARGE_BODY = `<body>${"<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>".repeat(LARGE_PAGE_PARAGRAPHS)}</body>`;
+
+const sendPageContentFixture = (pathname: string, res: ServerResponse): boolean => {
+    switch (pathname) {
+        case "/blank-og-title-page":
+            res.end('<html><head><meta property="og:title" content="  "><title>Fallback Title</title></head></html>');
+
+            return true;
+
+        case "/shift-jis-page":
+            res.setHeader("Content-Type", "text/html; charset=Shift_JIS");
+            res.end(
+                Buffer.concat([
+                    Buffer.from("<html><head><title>"),
+                    SHIFT_JIS_TITLE,
+                    Buffer.from("</title></head></html>")
+                ])
+            );
+
+            return true;
+
+        case "/large-page":
+            res.end(createHTML().replace("</html>", `${LARGE_BODY}</html>`));
+
+            return true;
+
+        default:
+            return false;
+    }
+};
+
 const server = createServer((req, res) => {
     const { pathname, searchParams } = new URL(req.url ?? "/", TEST_ORIGIN);
 
@@ -166,6 +202,7 @@ const server = createServer((req, res) => {
     }
 
     if (sendRedirectFixture(pathname, res)) return;
+    if (sendPageContentFixture(pathname, res)) return;
 
     switch (pathname) {
         case "/test-page":

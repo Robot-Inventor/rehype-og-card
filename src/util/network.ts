@@ -3,10 +3,10 @@ import { checkFileExists, generateFilename } from "./file.js";
 import { isCacheExpired, readCacheIndex, writeCacheIndex } from "./cache.js";
 import fetch from "node-fetch";
 import fs from "node:fs/promises";
-import { load } from "cheerio";
 import path from "node:path";
+import { presets } from "linkpeek";
+import { preview } from "linkpeek/node";
 import { rasterizeSVG } from "./svg.js";
-import scraper from "open-graph-scraper";
 
 /**
  * Check if the URL is valid.
@@ -21,20 +21,18 @@ const isValidURL = (url: string): boolean => {
 };
 
 /**
- * Resolve an absolute URL from a raw URL and a base URL.
- * @param rawURL Raw URL to resolve.
- * @param baseURL Base URL to resolve against.
- * @returns Resolved absolute URL or `undefined` if the raw URL is invalid.
+ * Top-level media types of responses that are not pages. linkpeek still
+ * returns a result for them, but no card was made for them before either.
  */
-const resolveAbsoluteURL = (rawURL: string | undefined, baseURL: string): string | undefined => {
-    // oxlint-disable-next-line no-undefined
-    if (!rawURL) return undefined;
+const NON_PAGE_MEDIA_TYPES = new Set(["application", "audio", "font", "image", "model", "video"]);
 
-    const parsedUrl = URL.parse(rawURL, baseURL);
-
-    // oxlint-disable-next-line no-undefined
-    return parsedUrl ? parsedUrl.href : undefined;
-};
+/**
+ * Convert a missing linkpeek value (`null`) to `undefined`.
+ * @param value Value returned by linkpeek.
+ * @returns The value, or `undefined` if it is `null`.
+ */
+// oxlint-disable-next-line no-undefined
+const orUndefined = <T>(value: T | null): T | undefined => value ?? undefined;
 
 /**
  * Get OG card data from given URL.
@@ -44,39 +42,27 @@ const resolveAbsoluteURL = (rawURL: string | undefined, baseURL: string): string
  */
 const getOGData = async (url: string, userAgent: string): Promise<OGCardData | null> => {
     try {
-        const { html, response, result } = await scraper({
-            fetchOptions: {
-                headers: {
-                    "user-agent": userAgent
-                }
-            },
-            url
+        // Image and favicon URLs come back resolved against the final page URL and `<base href>`.
+        const result = await preview(url, {
+            ...presets.quality,
+            // oxlint-disable-next-line no-magic-numbers
+            timeout: 10 * 1000,
+            userAgent
         });
 
-        if (typeof html !== "string") throw new Error("The scraper did not return the fetched HTML.");
-        if (!("url" in response)) throw new Error("The scraper did not return a response URL.");
-
-        const responseURL = response.url;
-        if (typeof responseURL !== "string") throw new Error("The scraper did not return a valid response URL.");
-        if (!responseURL) throw new Error("The scraper did not return a valid response URL.");
-
-        const baseHref = load(html)("base[href]").first().attr("href");
-        const baseURL = resolveAbsoluteURL(baseHref, responseURL) ?? responseURL;
-        const OGImage = result.ogImage ? result.ogImage[0] : null;
-        const OGImageURL = resolveAbsoluteURL(OGImage?.url, baseURL);
-        const resolvedFaviconURL = result.favicon ? resolveAbsoluteURL(result.favicon, baseURL) : null;
-        const faviconURL = resolvedFaviconURL ?? `https://www.google.com/s2/favicons?domain=${new URL(url).hostname}`;
+        // oxlint-disable-next-line no-magic-numbers
+        if (result.statusCode >= 400) throw new Error(`The page returned HTTP ${result.statusCode.toString()}.`);
+        if (NON_PAGE_MEDIA_TYPES.has(result.mediaType)) throw new Error("The URL is not an HTML page.");
 
         return {
-            OGImageAlt: OGImage?.alt,
-            OGImageHeight: OGImage?.height,
-            OGImageURL,
-            OGImageWidth: OGImage?.width,
-            description: result.ogDescription,
+            OGImageAlt: orUndefined(result.imageAlt),
+            OGImageHeight: orUndefined(result.imageHeight),
+            OGImageURL: orUndefined(result.image),
+            OGImageWidth: orUndefined(result.imageWidth),
+            description: orUndefined(result.description),
             displayURL: url,
-            faviconURL,
-            // oxlint-disable-next-line @typescript-eslint/prefer-nullish-coalescing
-            title: result.ogTitle || url,
+            faviconURL: orUndefined(result.favicon),
+            title: result.title ?? url,
             url
         };
     } catch (error) {
