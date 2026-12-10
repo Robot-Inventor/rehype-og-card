@@ -1,5 +1,11 @@
 # rehype-og-card
 
+## 4.0.9
+
+### Patch Changes
+
+- [#629](https://github.com/Robot-Inventor/rehype-og-card/pull/629) [`e1fdc21`](https://github.com/Robot-Inventor/rehype-og-card/commit/e1fdc21766ab707b67cd7b9718880b2abe7263f4) Thanks [@renovate](https://github.com/apps/renovate)! - fix(deps): update dependency arktype to ^3.0.5
+
 ## 4.0.8
 
 ### Patch Changes
