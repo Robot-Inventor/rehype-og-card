@@ -55,7 +55,7 @@
     "@changesets/cli": "^3.1.0",
     "@robot-inventor/oxlint-config": "^2.2.1",
     "@robot-inventor/tsconfig-base": "^7.2.0",
-    "@types/node": "^26.6.11",
+    "@types/node": "^26.6.12",
     "hast-util-to-html": "^9.0.7",
     "oxfmt": "^0.81.0",
     "oxlint": "^1.96.0",
