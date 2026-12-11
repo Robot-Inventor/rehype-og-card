@@ -1,7 +1,6 @@
 import type { OGCardData, RehypeOGCardOptions } from "../types.js";
 import { checkFileExists, generateFilename } from "./file.js";
 import { isCacheExpired, readCacheIndex, writeCacheIndex } from "./cache.js";
-import fetch from "node-fetch";
 import fs from "node:fs/promises";
 import { load } from "cheerio";
 import path from "node:path";
