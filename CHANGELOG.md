@@ -1,5 +1,11 @@
 # rehype-og-card
 
+## 4.0.10
+
+### Patch Changes
+
+- [#633](https://github.com/Robot-Inventor/rehype-og-card/pull/633) [`8caed29`](https://github.com/Robot-Inventor/rehype-og-card/commit/8caed29f2aa6e1e4cea6c4db026d7f6083c8b8ab) Thanks [@Robot-Inventor](https://github.com/Robot-Inventor)! - refactor: remove node-fetch and use the global fetch
+
 ## 4.0.9
 
 ### Patch Changes
