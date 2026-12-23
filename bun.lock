@@ -6,7 +6,7 @@
       "name": "rehype-og-card",
       "dependencies": {
         "@types/hast": "^3.0.5",
-        "arktype": "^3.0.9",
+        "arktype": "^3.0.11",
         "cheerio": "^1.2.0",
         "hast-util-is-element": "^3.0.0",
         "hastscript": "^9.0.3",
@@ -499,7 +499,7 @@
 
     "are-docs-informative": ["are-docs-informative@0.1.1", "", {}, "sha512-sqRsNQBwbKLRX0jV5Cu5uzmtflf892n4Vukz7T659ebL4pz3mpOqCMU7lxMoBTFwnp10E3YB5ZcyHM41W5bcDA=="],
 
-    "arktype": ["arktype@3.0.9", "", { "bin": { "ark": "out/cli.js" } }, "sha512-NKDNyPIgwXJuydAhUoio+wWWcjJ5d1wEQsQgcvq+bXVDNuOlbodz3u0JUTIq3+LTJA5or0DmSHsgrYcMO+GB0Q=="],
+    "arktype": ["arktype@3.0.11", "", { "bin": { "ark": "out/cli.js" } }, "sha512-mkhguHJrbhTv6QOT4uJR4u/kvrSS33kpyU5ams9ZOTIQN6Nnv8OP3OjDFNjMd1PJJHsM+UYNqII0CO6t1TEknQ=="],
 
     "array-buffer-byte-length": ["array-buffer-byte-length@1.0.2", "", { "dependencies": { "call-bound": "^1.0.3", "is-array-buffer": "^3.0.5" } }, "sha512-LHE+8BuR7RYGDKvnrmcuSq3tDcKv9OFEXQt/HpbZhY7V6h0zlUXutnAD82GiFx9rdieCMjkvtcsPqBwgUl1Iiw=="],
 
