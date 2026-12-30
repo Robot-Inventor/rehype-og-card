@@ -1,5 +1,15 @@
 # rehype-og-card
 
+## 4.0.11
+
+### Patch Changes
+
+- [#648](https://github.com/Robot-Inventor/rehype-og-card/pull/648) [`01c0eb3`](https://github.com/Robot-Inventor/rehype-og-card/commit/01c0eb3a3702ecf73d415e66ba6ce5bdc727e847) Thanks [@renovate](https://github.com/apps/renovate)! - chore(deps): update dependency unified to ^11.0.6
+
+- [#643](https://github.com/Robot-Inventor/rehype-og-card/pull/643) [`72a7afe`](https://github.com/Robot-Inventor/rehype-og-card/commit/72a7afea3bdfa2a452cf8c8e94a62eb82f1ae279) Thanks [@renovate](https://github.com/apps/renovate)! - fix(deps): update dependency arktype to ^3.0.11
+
+- [#644](https://github.com/Robot-Inventor/rehype-og-card/pull/644) [`f8017e1`](https://github.com/Robot-Inventor/rehype-og-card/commit/f8017e124d365966157d0a46416ec28c3c317cc2) Thanks [@renovate](https://github.com/apps/renovate)! - fix(deps): update dependency open-graph-scraper to ^6.14.1
+
 ## 4.0.10
 
 ### Patch Changes
